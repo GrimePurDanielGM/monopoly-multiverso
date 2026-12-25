@@ -60,15 +60,6 @@ curl http://localhost:54321/functions/v1/healthcheck
   sigue disponible** (no se exige juego offline en Fase 0).
 - Actualización: al desplegar una versión nueva, la app **pregunta** antes de recargar.
 
-## Extra: Álbum familiar (`apps/album`)
-Web independiente del juego: muestra en directo el álbum compartido de iCloud de la
-familia y permite subir fotos desde cualquier móvil (Android incluido). Sin
-dependencias; en local se arranca con `pnpm album` (o `node apps/album/server.mjs`).
-**En producción es un proyecto de Vercel separado, con su propio enlace**
-(Root Directory `apps/album`: estáticos + funciones serverless + subidas en
-Supabase Storage). Ver `apps/album/README.md` para crear el proyecto, las
-variables de entorno y despliegues alternativos (Render/Docker).
-
 ## Motor compartido — riesgo de despliegue a verificar (IMPORTANTE)
 El motor vive **una sola vez** en `packages/engine/src/index.ts`. Lo consumen:
 - Web: alias de Vite + `paths` de tsconfig.
